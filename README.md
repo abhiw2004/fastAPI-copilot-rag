@@ -2,6 +2,8 @@
 
 A retrieval-augmented generation system that answers questions from the FastAPI documentation with inline citations, confidence scoring, and graceful fallback handling.
 
+🚀 **[Live Demo](https://your-app.streamlit.app)** (replace with your Streamlit URL after deployment)
+
 ## Architecture
 
 ```
@@ -83,8 +85,15 @@ python -m generation.llm "How do I add CORS middleware?"
 
 ### Dashboard
 ```bash
+streamlit run app.py
+```
+
+Or use the development dashboard:
+```bash
 streamlit run evaluation/dashboard.py
 ```
+
+For deployment instructions, see [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ### Evaluation
 ```bash

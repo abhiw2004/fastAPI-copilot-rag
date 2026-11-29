@@ -1,11 +1,40 @@
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.Python
 venv/
+env/
+ENV/
 .env
+.venv
+
+# Large generated files
 corpus/
 corpus_clean/
 chunks/
 indexes/
+
+# Reports
 cleaning_report.json
 evaluation/report.md
 evaluation/report.json
+
+# Streamlit
+.streamlit/secrets.toml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/

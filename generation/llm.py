@@ -15,13 +15,25 @@ from groq import Groq
 from generation.prompt import SYSTEM_PROMPT, build_user_prompt
 from retrieval.reranker import RankedResult
 
-MODEL = "llama-3.3-70b-versatile"
+MODEL = "openai/gpt-oss-20b"
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 
 def _get_client() -> Groq:
-    api_key = os.environ.get("GROQ_API_KEY", "").strip()
+    # Try Streamlit secrets first (for deployment), then fall back to .env
+    api_key = None
+    try:
+        import streamlit as st
+        if hasattr(st, "secrets") and "GROQ_API_KEY" in st.secrets:
+            api_key = st.secrets["GROQ_API_KEY"].strip()
+    except (ImportError, FileNotFoundError):
+        pass
+    
+    # Fallback to environment variable
+    if not api_key:
+        api_key = os.environ.get("GROQ_API_KEY", "").strip()
+    
     if not api_key:
         raise RuntimeError("GROQ_API_KEY not set. Get one free at https://console.groq.com")
     return Groq(api_key=api_key)
