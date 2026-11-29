@@ -1,0 +1,431 @@
+<h1>SQL (Relational) Databases</h1>
+<p><strong>FastAPI</strong> doesn't require you to use a SQL (relational) database.</p>
+<p>But you can use any relational database that you want.</p>
+<p>Here we'll see an example using <a href="https://www.sqlalchemy.org/" class="external-link" target="_blank">SQLAlchemy</a>.</p>
+<p>You can easily adapt it to any database supported by SQLAlchemy, like:</p>
+<ul>
+<li>PostgreSQL</li>
+<li>MySQL</li>
+<li>SQLite</li>
+<li>Oracle</li>
+<li>Microsoft SQL Server, etc.</li>
+</ul>
+<p>In this example, we'll use <strong>SQLite</strong>, because it uses a single file and Python has integrated support. So, you can copy this example and run it as is.</p>
+<p>Later, for your production application, you might want to use a database server like <strong>PostgreSQL</strong>.</p>
+<p>!!! tip
+    There is an official project generator with <strong>FastAPI</strong> and <strong>PostgreSQL</strong>, all based on <strong>Docker</strong>, including a frontend and more tools: <a href="https://github.com/tiangolo/full-stack-fastapi-postgresql" class="external-link" target="_blank">https://github.com/tiangolo/full-stack-fastapi-postgresql</a></p>
+<p>!!! note
+    Notice that most of the code is the standard <code>SQLAlchemy</code> code you would use with any framework.</p>
+<pre><code>The **FastAPI** specific code is as small as always.
+</code></pre>
+<h2>ORMs</h2>
+<p><strong>FastAPI</strong> works with any database and any style of library to talk to the database.</p>
+<p>A common pattern is to use an "ORM": an "object-relational mapping" library.</p>
+<p>An ORM has tools to convert ("<em>map</em>") between <em>objects</em> in code and database tables ("<em>relations</em>").</p>
+<p>With an ORM, you normally create a class that represents a table in a SQL database, each attribute of the class represents a column, with a name and a type.</p>
+<p>For example a class <code>Pet</code> could represent a SQL table <code>pets</code>.</p>
+<p>And each <em>instance</em> object of that class represents a row in the database.</p>
+<p>For example an object <code>orion_cat</code> (an instance of <code>Pet</code>) could have an attribute <code>orion_cat.type</code>, for the column <code>type</code>. And the value of that attribute could be, e.g. <code>"cat"</code>.</p>
+<p>These ORMs also have tools to make the connections or relations between tables or entities.</p>
+<p>This way, you could also have an attribute <code>orion_cat.owner</code> and the owner would contain the data for this pet's owner, taken from the table <em>owners</em>.</p>
+<p>So, <code>orion_cat.owner.name</code> could be the name (from the <code>name</code> column in the <code>owners</code> table) of this pet's owner.</p>
+<p>It could have a value like <code>"Arquilian"</code>.</p>
+<p>And the ORM will do all the work to get the information from the corresponding table <em>owners</em> when you try to access it from your pet object.</p>
+<p>Common ORMs are for example: Django-ORM (part of the Django framework), SQLAlchemy ORM (part of SQLAlchemy, independent of framework) and Peewee (independent of framework), among others.</p>
+<p>Here we will see how to work with <strong>SQLAlchemy ORM</strong>.</p>
+<p>In a similar way you could use any other ORM.</p>
+<p>!!! tip
+    There's an equivalent article using Peewee here in the docs.</p>
+<h2>File structure</h2>
+<p>For these examples, let's say you have a directory named <code>my_super_project</code> that contains a sub-directory called <code>sql_app</code> with a structure like this:</p>
+<pre><code>.
+└── sql_app
+    ├── __init__.py
+    ├── crud.py
+    ├── database.py
+    ├── main.py
+    ├── models.py
+    └── schemas.py
+</code></pre>
+<p>The file <code>__init__.py</code> is just an empty file, but it tells Python that <code>sql_app</code> with all its modules (Python files) is a package.</p>
+<p>Now let's see what each file/module does.</p>
+<h2>Create the SQLAlchemy parts</h2>
+<p>Let's refer to the file <code>sql_app/database.py</code>.</p>
+<h3>Import the SQLAlchemy parts</h3>
+<pre><code class="language-Python" hl_lines="[]">{!../../../docs_src/sql_databases/sql_app/database.py!}
+</code></pre>
+<h3>Create a database URL for SQLAlchemy</h3>
+<pre><code class="language-Python" hl_lines="[]">{!../../../docs_src/sql_databases/sql_app/database.py!}
+</code></pre>
+<p>In this example, we are "connecting" to a SQLite database (opening a file with the SQLite database).</p>
+<p>The file will be located at the same directory in the file <code>sql_app.db</code>.</p>
+<p>That's why the last part is <code>./sql_app.db</code>.</p>
+<p>If you were using a <strong>PostgreSQL</strong> database instead, you would just have to uncomment the line:</p>
+<pre><code class="language-Python">SQLALCHEMY_DATABASE_URL = &quot;postgresql://user:password@postgresserver/db&quot;
+</code></pre>
+<p>...and adapt it with your database data and credentials (equivalently for MySQL, MariaDB or any other).</p>
+<p>!!! tip</p>
+<pre><code>This is the main line that you would have to modify if you wanted to use a different database.
+</code></pre>
+<h3>Create the SQLAlchemy <code>engine</code></h3>
+<p>The first step is to create a SQLAlchemy "engine".</p>
+<p>We will later use this <code>engine</code> in other places.</p>
+<pre><code class="language-Python" hl_lines="[]">{!../../../docs_src/sql_databases/sql_app/database.py!}
+</code></pre>
+<h4>Note</h4>
+<p>The argument:</p>
+<pre><code class="language-Python">connect_args={&quot;check_same_thread&quot;: False}
+</code></pre>
+<p>...is needed only for <code>SQLite</code>. It's not needed for other databases.</p>
+<p>!!! info "Technical Details"</p>
+<pre><code>By default SQLite will only allow one thread to communicate with it, assuming that each thread would handle an independent request.
+
+This is to prevent accidentally sharing the same connection for different things (for different requests).
+
+But in FastAPI, using normal functions (`def`) more than one thread could interact with the database for the same request, so we need to make SQLite know that it should allow that with `connect_args={"check_same_thread": False}`.
+
+Also, we will make sure each request gets its own database connection session in a dependency, so there's no need for that default mechanism.
+</code></pre>
+<h3>Create a <code>SessionLocal</code> class</h3>
+<p>Each instance of the <code>SessionLocal</code> class will be a database session. The class itself is not a database session yet.</p>
+<p>But once we create an instance of the <code>SessionLocal</code> class, this instance will be the actual database session.</p>
+<p>We name it <code>SessionLocal</code> to distinguish it from the <code>Session</code> we are importing from SQLAlchemy.</p>
+<p>We will use <code>Session</code> (the one imported from SQLAlchemy) later.</p>
+<p>To create the <code>SessionLocal</code> class, use the function <code>sessionmaker</code>:</p>
+<pre><code class="language-Python" hl_lines="[11]">{!../../../docs_src/sql_databases/sql_app/database.py!}
+</code></pre>
+<h3>Create a <code>Base</code> class</h3>
+<p>Now we will use the function <code>declarative_base()</code> that returns a class.</p>
+<p>Later we will inherit from this class to create each of the database models or classes (the ORM models):</p>
+<pre><code class="language-Python" hl_lines="[13]">{!../../../docs_src/sql_databases/sql_app/database.py!}
+</code></pre>
+<h2>Create the database models</h2>
+<p>Let's now see the file <code>sql_app/models.py</code>.</p>
+<h3>Create SQLAlchemy models from the <code>Base</code> class</h3>
+<p>We will use this <code>Base</code> class we created before to create the SQLAlchemy models.</p>
+<p>!!! tip
+    SQLAlchemy uses the term "<strong>model</strong>" to refer to these classes and instances that interact with the database.</p>
+<pre><code>But Pydantic also uses the term "**model**" to refer to something different, the data validation, conversion, and documentation classes and instances.
+</code></pre>
+<p>Import <code>Base</code> from <code>database</code> (the file <code>database.py</code> from above).</p>
+<p>Create classes that inherit from it.</p>
+<p>These classes are the SQLAlchemy models.</p>
+<pre><code class="language-Python" hl_lines="[]">{!../../../docs_src/sql_databases/sql_app/models.py!}
+</code></pre>
+<p>The <code>__tablename__</code> attribute tells SQLAlchemy the name of the table to use in the database for each of these models.</p>
+<h3>Create model attributes/columns</h3>
+<p>Now create all the model (class) attributes.</p>
+<p>Each of these attributes represents a column in its corresponding database table.</p>
+<p>We use <code>Column</code> from SQLAlchemy as the default value.</p>
+<p>And we pass a SQLAlchemy class "type", as <code>Integer</code>, <code>String</code>, and <code>Boolean</code>, that defines the type in the database, as an argument.</p>
+<pre><code class="language-Python" hl_lines="[]">{!../../../docs_src/sql_databases/sql_app/models.py!}
+</code></pre>
+<h3>Create the relationships</h3>
+<p>Now create the relationships.</p>
+<p>For this, we use <code>relationship</code> provided by SQLAlchemy ORM.</p>
+<p>This will become, more or less, a "magic" attribute that will contain the values from other tables related to this one.</p>
+<pre><code class="language-Python" hl_lines="[2, 15, 26]">{!../../../docs_src/sql_databases/sql_app/models.py!}
+</code></pre>
+<p>When accessing the attribute <code>items</code> in a <code>User</code>, as in <code>my_user.items</code>, it will have a list of <code>Item</code> SQLAlchemy models (from the <code>items</code> table) that have a foreign key pointing to this record in the <code>users</code> table.</p>
+<p>When you access <code>my_user.items</code>, SQLAlchemy will actually go and fetch the items from the database in the <code>items</code> table and populate them here.</p>
+<p>And when accessing the attribute <code>owner</code> in an <code>Item</code>, it will contain a <code>User</code> SQLAlchemy model from the <code>users</code> table. It will use the <code>owner_id</code> attribute/column with its foreign key to know which record to get from the <code>users</code> table.</p>
+<h2>Create the Pydantic models</h2>
+<p>Now let's check the file <code>sql_app/schemas.py</code>.</p>
+<p>!!! tip
+    To avoid confusion between the SQLAlchemy <em>models</em> and the Pydantic <em>models</em>, we will have the file <code>models.py</code> with the SQLAlchemy models, and the file <code>schemas.py</code> with the Pydantic models.</p>
+<pre><code>These Pydantic models define more or less a "schema" (a valid data shape).
+
+So this will help us avoiding confusion while using both.
+</code></pre>
+<h3>Create initial Pydantic <em>models</em> / schemas</h3>
+<p>Create an <code>ItemBase</code> and <code>UserBase</code> Pydantic <em>models</em> (or let's say "schemas") to have common attributes while creating or reading data.</p>
+<p>And create an <code>ItemCreate</code> and <code>UserCreate</code> that inherit from them (so they will have the same attributes), plus any additional data (attributes) needed for creation.</p>
+<p>So, the user will also have a <code>password</code> when creating it.</p>
+<p>But for security, the <code>password</code> won't be in other Pydantic <em>models</em>, for example, it won't be sent from the API when reading a user.</p>
+<pre><code class="language-Python" hl_lines="[]">{!../../../docs_src/sql_databases/sql_app/schemas.py!}
+</code></pre>
+<h4>SQLAlchemy style and Pydantic style</h4>
+<p>Notice that SQLAlchemy <em>models</em> define attributes using <code>=</code>, and pass the type as a parameter to <code>Column</code>, like in:</p>
+<pre><code class="language-Python">name = Column(String)
+</code></pre>
+<p>while Pydantic <em>models</em> declare the types using <code>:</code>, the new type annotation syntax/type hints:</p>
+<pre><code class="language-Python">name: str
+</code></pre>
+<p>Have it in mind, so you don't get confused when using <code>=</code> and <code>:</code> with them.</p>
+<h3>Create Pydantic <em>models</em> / schemas for reading / returning</h3>
+<p>Now create Pydantic <em>models</em> (schemas) that will be used when reading data, when returning it from the API.</p>
+<p>For example, before creating an item, we don't know what will be the ID assigned to it, but when reading it (when returning it from the API) we will already know its ID.</p>
+<p>The same way, when reading a user, we can now declare that <code>items</code> will contain the items that belong to this user.</p>
+<p>Not only the IDs of those items, but all the data that we defined in the Pydantic <em>model</em> for reading items: <code>Item</code>.</p>
+<pre><code class="language-Python" hl_lines="[]">{!../../../docs_src/sql_databases/sql_app/schemas.py!}
+</code></pre>
+<p>!!! tip
+    Notice that the <code>User</code>, the Pydantic <em>model</em> that will be used when reading a user (returning it from the API) doesn't include the <code>password</code>.</p>
+<h3>Use Pydantic's <code>orm_mode</code></h3>
+<p>Now, in the Pydantic <em>models</em> for reading, <code>Item</code> and <code>User</code>, add an internal <code>Config</code> class.</p>
+<p>This <a href="https://pydantic-docs.helpmanual.io/#config" class="external-link" target="_blank"><code>Config</code></a> class is used to provide configurations to Pydantic.</p>
+<p>In the <code>Config</code> class, set the attribute <code>orm_mode = True</code>.</p>
+<pre><code class="language-Python" hl_lines="[]">{!../../../docs_src/sql_databases/sql_app/schemas.py!}
+</code></pre>
+<p>!!! tip
+    Notice it's assigning a value with <code>=</code>, like:</p>
+<pre><code>`orm_mode = True`
+
+It doesn't use `:` as for the type declarations before.
+
+This is setting a config value, not declaring a type.
+</code></pre>
+<p>Pydantic's <code>orm_mode</code> will tell the Pydantic <em>model</em> to read the data even if it is not a <code>dict</code>, but an ORM model (or any other arbitrary object with attributes).</p>
+<p>This way, instead of only trying to get the <code>id</code> value from a <code>dict</code>, as in:</p>
+<pre><code class="language-Python">id = data[&quot;id&quot;]
+</code></pre>
+<p>it will also try to get it from an attribute, as in:</p>
+<pre><code class="language-Python">id = data.id
+</code></pre>
+<p>And with this, the Pydantic <em>model</em> is compatible with ORMs, and you can just declare it in the <code>response_model</code> argument in your <em>path operations</em>.</p>
+<p>You will be able to return a database model and it will read the data from it.</p>
+<h4>Technical Details about ORM mode</h4>
+<p>SQLAlchemy and many others are by default "lazy loading".</p>
+<p>That means, for example, that they don't fetch the data for relationships from the database unless you try to access the attribute that would contain that data.</p>
+<p>For example, accessing the attribute <code>items</code>:</p>
+<pre><code class="language-Python">current_user.items
+</code></pre>
+<p>would make SQLAlchemy go to the <code>items</code> table and get the items for this user, but not before.</p>
+<p>Without <code>orm_mode</code>, if you returned a SQLAlchemy model from your <em>path operation</em>, it wouldn't include the relationship data.</p>
+<p>Even if you declared those relationships in your Pydantic models.</p>
+<p>But with ORM mode, as Pydantic itself will try to access the data it needs from attributes (instead of assuming a <code>dict</code>), you can declare the specific data you want to return and it will be able to go and get it, even from ORMs.</p>
+<h2>CRUD utils</h2>
+<p>Now let's see the file <code>sql_app/crud.py</code>.</p>
+<p>In this file we will have reusable functions to interact with the data in the database.</p>
+<p><strong>CRUD</strong> comes from: <strong>C</strong>reate, <strong>R</strong>ead, <strong>U</strong>pdate, and <strong>D</strong>elete.</p>
+<p>...although in this example we are only creating and reading.</p>
+<h3>Read data</h3>
+<p>Import <code>Session</code> from <code>sqlalchemy.orm</code>, this will allow you to declare the type of the <code>db</code> parameters and have better type checks and completion in your functions.</p>
+<p>Import <code>models</code> (the SQLAlchemy models) and <code>schemas</code> (the Pydantic <em>models</em> / schemas).</p>
+<p>Create utility functions to:</p>
+<ul>
+<li>Read a single user by ID and by email.</li>
+<li>Read multiple users.</li>
+<li>Read multiple items.</li>
+</ul>
+<pre><code class="language-Python" hl_lines="[]">{!../../../docs_src/sql_databases/sql_app/crud.py!}
+</code></pre>
+<p>!!! tip
+    By creating functions that are only dedicated to interacting with the database (get a user or an item) independent of your <em>path operation function</em>, you can more easily reuse them in multiple parts and also add <abbr title="Automated tests, written in code, that check if another piece of code is working correctly.">unit tests</abbr> for them.</p>
+<h3>Create data</h3>
+<p>Now create utility functions to create data.</p>
+<p>The steps are:</p>
+<ul>
+<li>Create a SQLAlchemy model <em>instance</em> with your data.</li>
+<li><code>add</code> that instance object to your database session.</li>
+<li><code>commit</code> the changes to the database (so that they are saved).</li>
+<li><code>refresh</code> your instance (so that it contains any new data from the database, like the generated ID).</li>
+</ul>
+<pre><code class="language-Python" hl_lines="[]">{!../../../docs_src/sql_databases/sql_app/crud.py!}
+</code></pre>
+<p>!!! tip
+    The SQLAlchemy model for <code>User</code> contains a <code>hashed_password</code> that should contain a secure hashed version of the password.</p>
+<pre><code>But as what the API client provides is the original password, you need to extract it and generate the hashed password in your application.
+
+And then pass the `hashed_password` argument with the value to save.
+</code></pre>
+<p>!!! warning
+    This example is not secure, the password is not hashed.</p>
+<pre><code>In a real life application you would need to hash the password and never save them in plaintext.
+
+For more details, go back to the Security section in the tutorial.
+
+Here we are focusing only on the tools and mechanics of databases.
+</code></pre>
+<p>!!! tip
+    Instead of passing each of the keyword arguments to <code>Item</code> and reading each one of them from the Pydantic <em>model</em>, we are generating a <code>dict</code> with the Pydantic <em>model</em>'s data with:</p>
+<pre><code>`item.dict()`
+
+and then we are passing the `dict`'s key-value pairs as the keyword arguments to the SQLAlchemy `Item`, with:
+
+`Item(**item.dict())`
+
+And then we pass the extra keyword argument `owner_id` that is not provided by the Pydantic *model*, with:
+
+`Item(**item.dict(), owner_id=user_id)`
+</code></pre>
+<h2>Main <strong>FastAPI</strong> app</h2>
+<p>And now in the file <code>sql_app/main.py</code> let's integrate and use all the other parts we created before.</p>
+<h3>Create the database tables</h3>
+<p>In a very simplistic way create the database tables:</p>
+<pre><code class="language-Python" hl_lines="[9]">{!../../../docs_src/sql_databases/sql_app/main.py!}
+</code></pre>
+<h4>Alembic Note</h4>
+<p>Normally you would probably initialize your database (create tables, etc) with <a href="https://alembic.sqlalchemy.org/en/latest/" class="external-link" target="_blank">Alembic</a>.</p>
+<p>And you would also use Alembic for "migrations" (that's its main job).</p>
+<p>A "migration" is the set of steps needed whenever you change the structure of your SQLAlchemy models, add a new attribute, etc. to replicate those changes in the database, add a new column, a new table, etc.</p>
+<p>You can find an example of Alembic in a FastAPI project in the templates from <a class="internal-link" href="../project-generation.md" target="_blank">Project Generation - Template</a>. Specifically in <a href="https://github.com/tiangolo/full-stack-fastapi-postgresql/tree/master/%7B%7Bcookiecutter.project_slug%7D%7D/backend/app/alembic/" class="external-link" target="_blank">the <code>alembic</code> directory in the source code</a>.</p>
+<h3>Create a dependency</h3>
+<p>!!! info
+    For this to work, you need to use <strong>Python 3.7</strong> or above, or in <strong>Python 3.6</strong>, install the "backports":</p>
+<pre><code>```console
+$ pip install async-exit-stack async-generator
+```
+
+This installs &lt;a href="https://github.com/sorcio/async_exit_stack" class="external-link" target="_blank"&gt;async-exit-stack&lt;/a&gt; and &lt;a href="https://github.com/python-trio/async_generator" class="external-link" target="_blank"&gt;async-generator&lt;/a&gt;.
+
+You can also use the alternative method with a "middleware" explained at the end.
+</code></pre>
+<p>Now use the <code>SessionLocal</code> class we created in the <code>sql_app/databases.py</code> file to create a dependency.</p>
+<p>We need to have an independent database session/connection (<code>SessionLocal</code>) per request, use the same session through all the request and then close it after the request is finished.</p>
+<p>And then a new session will be created for the next request.</p>
+<p>For that, we will create a new dependency with <code>yield</code>, as explained before in the section about <a class="internal-link" href="dependencies/dependencies-with-yield.md" target="_blank">Dependencies with <code>yield</code></a>.</p>
+<p>Our dependency will create a new SQLAlchemy <code>SessionLocal</code> that will be used in a single request, and then close it once the request is finished.</p>
+<pre><code class="language-Python" hl_lines="[]">{!../../../docs_src/sql_databases/sql_app/main.py!}
+</code></pre>
+<p>!!! info
+    We put the creation of the <code>SessionLocal()</code> and handling of the requests in a <code>try</code> block.</p>
+<pre><code>And then we close it in the `finally` block.
+
+This way we make sure the database session is always closed after the request. Even if there was an exception while processing the request.
+
+But you can't raise another exception from the exit code (after `yield`). See more in [Dependencies with `yield` and `HTTPException`](./dependencies/dependencies-with-yield.md#dependencies-with-yield-and-httpexception){.internal-link target=_blank}
+</code></pre>
+<p>And then, when using the dependency in a <em>path operation function</em>, we declare it with the type <code>Session</code> we imported directly from SQLAlchemy.</p>
+<p>This will then give us better editor support inside the <em>path operation function</em>, because the editor will know that the <code>db</code> parameter is of type <code>Session</code>:</p>
+<pre><code class="language-Python" hl_lines="[24, 32, 38, 47, 53]">{!../../../docs_src/sql_databases/sql_app/main.py!}
+</code></pre>
+<p>!!! info "Technical Details"
+    The parameter <code>db</code> is actually of type <code>SessionLocal</code>, but this class (created with <code>sessionmaker()</code>) is a "proxy" of a SQLAlchemy <code>Session</code>, so, the editor doesn't really know what methods are provided.</p>
+<pre><code>But by declaring the type as `Session`, the editor now can know the available methods (`.add()`, `.query()`, `.commit()`, etc) and can provide better support (like completion). The type declaration doesn't affect the actual object.
+</code></pre>
+<h3>Create your <strong>FastAPI</strong> <em>path operations</em></h3>
+<p>Now, finally, here's the standard <strong>FastAPI</strong> <em>path operations</em> code.</p>
+<pre><code class="language-Python" hl_lines="[]">{!../../../docs_src/sql_databases/sql_app/main.py!}
+</code></pre>
+<p>We are creating the database session before each request in the dependency with <code>yield</code>, and then closing it afterwards.</p>
+<p>And then we can create the required dependency in the <em>path operation function</em>, to get that session directly.</p>
+<p>With that, we can just call <code>crud.get_user</code> directly from inside of the <em>path operation function</em> and use that session.</p>
+<p>!!! tip
+    Notice that the values you return are SQLAlchemy models, or lists of SQLAlchemy models.</p>
+<pre><code>But as all the *path operations* have a `response_model` with Pydantic *models* / schemas using `orm_mode`, the data declared in your Pydantic models will be extracted from them and returned to the client, with all the normal filtering and validation.
+</code></pre>
+<p>!!! tip
+    Also notice that there are <code>response_models</code> that have standard Python types like <code>List[schemas.Item]</code>.</p>
+<pre><code>But as the content/parameter of that `List` is a Pydantic *model* with `orm_mode`, the data will be retrieved and returned to the client as normally, without problems.
+</code></pre>
+<h3>About <code>def</code> vs <code>async def</code></h3>
+<p>Here we are using SQLAlchemy code inside of the <em>path operation function</em> and in the dependency, and, in turn, it will go and communicate with an external database.</p>
+<p>That could potentially require some "waiting".</p>
+<p>But as SQLAlchemy doesn't have compatibility for using <code>await</code> directly, as would be with something like:</p>
+<pre><code class="language-Python">user = await db.query(User).first()
+</code></pre>
+<p>...and instead we are using:</p>
+<pre><code class="language-Python">user = db.query(User).first()
+</code></pre>
+<p>Then we should declare the <em>path operation functions</em> and the dependency without <code>async def</code>, just with a normal <code>def</code>, as:</p>
+<pre><code class="language-Python" hl_lines="[2]">@app.get(&quot;/users/{user_id}&quot;, response_model=schemas.User)
+def read_user(user_id: int, db: Session = Depends(get_db)):
+    db_user = crud.get_user(db, user_id=user_id)
+    ...
+</code></pre>
+<p>!!! info
+    If you need to connect to your relational database asynchronously, see <a class="internal-link" href="../advanced/async-sql-databases.md" target="_blank">Async SQL (Relational) Databases</a>.</p>
+<p>!!! note "Very Technical Details"
+    If you are curious and have a deep technical knowledge, you can check the very technical details of how this <code>async def</code> vs <code>def</code> is handled in the <a class="internal-link" href="../async.md#very-technical-details" target="_blank">Async</a> docs.</p>
+<h2>Migrations</h2>
+<p>Because we are using SQLAlchemy directly and we don't require any kind of plug-in for it to work with <strong>FastAPI</strong>, we could integrate database <abbr title="Automatically updating the database to have any new column we define in our models.">migrations</abbr> with <a href="https://alembic.sqlalchemy.org" class="external-link" target="_blank">Alembic</a> directly.</p>
+<p>And as the code related to SQLAlchemy and the SQLAlchemy models lives in separate independent files, you would even be able to perform the migrations with Alembic without having to install FastAPI, Pydantic, or anything else.</p>
+<p>The same way, you would be able to use the same SQLAlchemy models and utilities in other parts of your code that are not related to <strong>FastAPI</strong>.</p>
+<p>For example, in a background task worker with <a href="https://docs.celeryproject.org" class="external-link" target="_blank">Celery</a>, <a href="https://python-rq.org/" class="external-link" target="_blank">RQ</a>, or <a href="https://arq-docs.helpmanual.io/" class="external-link" target="_blank">ARQ</a>.</p>
+<h2>Review all the files</h2>
+<p>Remember you should have a directory named <code>my_super_project</code> that contains a sub-directory called <code>sql_app</code>.</p>
+<p><code>sql_app</code> should have the following files:</p>
+<ul>
+<li>
+<p><code>sql_app/__init__.py</code>: is an empty file.</p>
+</li>
+<li>
+<p><code>sql_app/database.py</code>:</p>
+</li>
+</ul>
+<pre><code class="language-Python">{!../../../docs_src/sql_databases/sql_app/database.py!}
+</code></pre>
+<ul>
+<li><code>sql_app/models.py</code>:</li>
+</ul>
+<pre><code class="language-Python">{!../../../docs_src/sql_databases/sql_app/models.py!}
+</code></pre>
+<ul>
+<li><code>sql_app/schemas.py</code>:</li>
+</ul>
+<pre><code class="language-Python">{!../../../docs_src/sql_databases/sql_app/schemas.py!}
+</code></pre>
+<ul>
+<li><code>sql_app/crud.py</code>:</li>
+</ul>
+<pre><code class="language-Python">{!../../../docs_src/sql_databases/sql_app/crud.py!}
+</code></pre>
+<ul>
+<li><code>sql_app/main.py</code>:</li>
+</ul>
+<pre><code class="language-Python">{!../../../docs_src/sql_databases/sql_app/main.py!}
+</code></pre>
+<h2>Check it</h2>
+<p>You can copy this code and use it as is.</p>
+<p>!!! info</p>
+<pre><code>In fact, the code shown here is part of the tests. As most of the code in these docs.
+</code></pre>
+<p>Then you can run it with Uvicorn:</p>
+<div class="termy">
+
+
+<pre><code class="language-console">$ uvicorn sql_app.main:app --reload
+
+&lt;span style=&quot;color: green;&quot;&gt;INFO&lt;/span&gt;:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+</code></pre>
+
+
+</div>
+
+<p>And then, you can open your browser at <a href="http://127.0.0.1:8000/docs" class="external-link" target="_blank">http://127.0.0.1:8000/docs</a>.</p>
+<p>And you will be able to interact with your <strong>FastAPI</strong> application, reading data from a real database:</p>
+<p><img src="/img/tutorial/sql-databases/image01.png"></p>
+<h2>Interact with the database directly</h2>
+<p>If you want to explore the SQLite database (file) directly, independently of FastAPI, to debug its contents, add tables, columns, records, modify data, etc. you can use <a href="https://sqlitebrowser.org/" class="external-link" target="_blank">DB Browser for SQLite</a>.</p>
+<p>It will look like this:</p>
+<p><img src="/img/tutorial/sql-databases/image02.png"></p>
+<p>You can also use an online SQLite browser like <a href="https://inloop.github.io/sqlite-viewer/" class="external-link" target="_blank">SQLite Viewer</a> or <a href="https://extendsclass.com/sqlite-browser.html" class="external-link" target="_blank">ExtendsClass</a>.</p>
+<h2>Alternative DB session with middleware</h2>
+<p>If you can't use dependencies with <code>yield</code> -- for example, if you are not using <strong>Python 3.7</strong> and can't install the "backports" mentioned above for <strong>Python 3.6</strong> -- you can set up the session in a "middleware" in a similar way.</p>
+<p>A "middleware" is basically a function that is always executed for each request, with some code executed before, and some code executed after the endpoint function.</p>
+<h3>Create a middleware</h3>
+<p>The middleware we'll add (just a function) will create a new SQLAlchemy <code>SessionLocal</code> for each request, add it to the request and then close it once the request is finished.</p>
+<pre><code class="language-Python" hl_lines="[]">{!../../../docs_src/sql_databases/sql_app/alt_main.py!}
+</code></pre>
+<p>!!! info
+    We put the creation of the <code>SessionLocal()</code> and handling of the requests in a <code>try</code> block.</p>
+<pre><code>And then we close it in the `finally` block.
+
+This way we make sure the database session is always closed after the request. Even if there was an exception while processing the request.
+</code></pre>
+<h3>About <code>request.state</code></h3>
+<p><code>request.state</code> is a property of each <code>Request</code> object. It is there to store arbitrary objects attached to the request itself, like the database session in this case. You can read more about it in <a href="https://www.starlette.io/requests/#other-state" class="external-link" target="_blank">Starlette's docs about <code>Request</code> state</a>.</p>
+<p>For us in this case, it helps us ensure a single database session is used through all the request, and then closed afterwards (in the middleware).</p>
+<h3>Dependencies with <code>yield</code> or middleware</h3>
+<p>Adding a <strong>middleware</strong> here is similar to what a dependency with <code>yield</code> does, with some differences:</p>
+<ul>
+<li>It requires more code and is a bit more complex.</li>
+<li>The middleware has to be an <code>async</code> function.<ul>
+<li>If there is code in it that has to "wait" for the network, it could "block" your application there and degrade performance a bit.</li>
+<li>Although it's probably not very problematic here with the way <code>SQLAlchemy</code> works.</li>
+<li>But if you added more code to the middleware that had a lot of <abbr title="input and output">I/O</abbr> waiting, it could then be problematic.</li>
+</ul>
+</li>
+<li>A middleware is run for <em>every</em> request.<ul>
+<li>So, a connection will be created for every request.</li>
+<li>Even when the <em>path operation</em> that handles that request didn't need the DB.</li>
+</ul>
+</li>
+</ul>
+<p>!!! tip
+    It's probably better to use dependencies with <code>yield</code> when they are enough for the use case.</p>
+<p>!!! info
+    Dependencies with <code>yield</code> were added recently to <strong>FastAPI</strong>.</p>
+<pre><code>A previous version of this tutorial only had the examples with a middleware and there are probably several applications using the middleware for database session management.
+</code></pre>

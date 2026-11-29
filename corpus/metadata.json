@@ -1,0 +1,310 @@
+{
+  "tutorial\\tutorial_first-steps.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_path-params.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/path-params/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_query-params.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/query-params/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_body.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/body/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_query-params-str-validations.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_body-multiple-params.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/body-multiple-params/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_header-params.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/header-params/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_response-model.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/response-model/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_handling-errors.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/handling-errors/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_dependencies.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/dependencies/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_dependencies_sub-dependencies.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_security_first-steps.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/security/first-steps/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_security_get-current-user.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/security/get-current-user/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_security_oauth2-jwt.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_middleware.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/middleware/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_cors.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/cors/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_sql-databases.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/sql-databases/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_bigger-applications.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/bigger-applications/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_background-tasks.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/background-tasks/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_testing.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/testing/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "tutorial\\tutorial_debugging.html": {
+    "source": "https://fastapi.tiangolo.com/tutorial/debugging/",
+    "doc_type": "tutorial",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "advanced\\advanced_middleware.html": {
+    "source": "https://fastapi.tiangolo.com/advanced/middleware/",
+    "doc_type": "advanced",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "advanced\\advanced_security_oauth2-scopes.html": {
+    "source": "https://fastapi.tiangolo.com/advanced/security/oauth2-scopes/",
+    "doc_type": "advanced",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "advanced\\advanced_security_http-basic-auth.html": {
+    "source": "https://fastapi.tiangolo.com/advanced/security/http-basic-auth/",
+    "doc_type": "advanced",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "advanced\\advanced_custom-response.html": {
+    "source": "https://fastapi.tiangolo.com/advanced/custom-response/",
+    "doc_type": "advanced",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "advanced\\advanced_additional-responses.html": {
+    "source": "https://fastapi.tiangolo.com/advanced/additional-responses/",
+    "doc_type": "advanced",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "advanced\\advanced_websockets.html": {
+    "source": "https://fastapi.tiangolo.com/advanced/websockets/",
+    "doc_type": "advanced",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "advanced\\advanced_settings.html": {
+    "source": "https://fastapi.tiangolo.com/advanced/settings/",
+    "doc_type": "advanced",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "advanced\\advanced_testing-dependencies.html": {
+    "source": "https://fastapi.tiangolo.com/advanced/testing-dependencies/",
+    "doc_type": "advanced",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "advanced\\advanced_behind-a-proxy.html": {
+    "source": "https://fastapi.tiangolo.com/advanced/behind-a-proxy/",
+    "doc_type": "advanced",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "deployment\\deployment_concepts.html": {
+    "source": "https://fastapi.tiangolo.com/deployment/concepts/",
+    "doc_type": "deployment",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "deployment\\deployment_docker.html": {
+    "source": "https://fastapi.tiangolo.com/deployment/docker/",
+    "doc_type": "deployment",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "deployment\\deployment_https.html": {
+    "source": "https://fastapi.tiangolo.com/deployment/https/",
+    "doc_type": "deployment",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "how_to\\how-to_general.html": {
+    "source": "https://fastapi.tiangolo.com/how-to/general/",
+    "doc_type": "how_to",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "how_to\\how-to_graphql.html": {
+    "source": "https://fastapi.tiangolo.com/how-to/graphql/",
+    "doc_type": "how_to",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "reference\\reference_fastapi.html": {
+    "source": "https://fastapi.tiangolo.com/reference/fastapi/",
+    "doc_type": "reference",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "reference\\reference_parameters.html": {
+    "source": "https://fastapi.tiangolo.com/reference/parameters/",
+    "doc_type": "reference",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "reference\\reference_security.html": {
+    "source": "https://fastapi.tiangolo.com/reference/security/",
+    "doc_type": "reference",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "release_notes\\release-notes.html": {
+    "source": "https://fastapi.tiangolo.com/release-notes/",
+    "doc_type": "release_notes",
+    "last_updated": "2024-01-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "outdated\\security_oauth2-scopes_md_0.68.0.html": {
+    "source": "https://raw.githubusercontent.com/tiangolo/fastapi/0.68.0/docs/en/docs/advanced/security/oauth2-scopes.md",
+    "doc_type": "outdated",
+    "last_updated": "2021-07-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "outdated\\middleware_md_0.68.0.html": {
+    "source": "https://raw.githubusercontent.com/tiangolo/fastapi/0.68.0/docs/en/docs/advanced/middleware.md",
+    "doc_type": "outdated",
+    "last_updated": "2021-07-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "outdated\\sql-databases_md_0.68.0.html": {
+    "source": "https://raw.githubusercontent.com/tiangolo/fastapi/0.68.0/docs/en/docs/tutorial/sql-databases.md",
+    "doc_type": "outdated",
+    "last_updated": "2021-07-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "outdated\\background-tasks_md_0.68.0.html": {
+    "source": "https://raw.githubusercontent.com/tiangolo/fastapi/0.68.0/docs/en/docs/tutorial/background-tasks.md",
+    "doc_type": "outdated",
+    "last_updated": "2021-07-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  },
+  "outdated\\security_oauth2-jwt_md_0.68.0.html": {
+    "source": "https://raw.githubusercontent.com/tiangolo/fastapi/0.68.0/docs/en/docs/tutorial/security/oauth2-jwt.md",
+    "doc_type": "outdated",
+    "last_updated": "2021-07-01",
+    "access_level": "public",
+    "scraped_on": "2026-06-27"
+  }
+}

@@ -9,8 +9,7 @@ ENV/
 .env
 .venv
 
-# Large generated files
-corpus/
+# Large generated files (keep corpus, exclude others)
 corpus_clean/
 chunks/
 indexes/
