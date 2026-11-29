@@ -2,7 +2,7 @@
 
 A retrieval-augmented generation system that answers questions from the FastAPI documentation with inline citations, confidence scoring, and graceful fallback handling.
 
-🚀 **[Live Demo](https://your-app.streamlit.app)** (replace with your Streamlit URL after deployment)
+🚀 **[Live Demo]([https://your-app.streamlit.app](https://fastapi-copilot-rag-7nwpyqcttbapprrsxrddqt2.streamlit.app/))**
 
 ## Architecture
 
