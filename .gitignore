@@ -9,10 +9,9 @@ ENV/
 .env
 .venv
 
-# Large generated files (keep corpus, exclude others)
+# Large generated files (keep corpus and indexes for deployment)
 corpus_clean/
 chunks/
-indexes/
 
 # Reports
 cleaning_report.json
