@@ -1,7 +1,3 @@
-"""
-dashboard_clean.py - Clean, professional UI for FastAPI RAG Copilot
-"""
-
 from __future__ import annotations
 
 import sys
@@ -11,7 +7,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import streamlit as st
 
-# Check indexes exist
 index_dir = Path(__file__).resolve().parent.parent / "indexes"
 if not (index_dir / "qdrant").exists() or not (index_dir / "bm25.pkl").exists():
     st.error("❌ Indexes not found. Building indexes...")
@@ -36,7 +31,6 @@ from retrieval.retriever import DenseRetriever, SparseRetriever
 
 @st.cache_resource
 def load_retrievers():
-    """Load all retrieval components."""
     with st.spinner("Loading models..."):
         return DenseRetriever(), SparseRetriever(), RRFFuser(), CrossEncoderReranker()
 

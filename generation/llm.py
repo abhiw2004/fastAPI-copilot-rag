@@ -1,9 +1,3 @@
-"""
-llm.py  --  LLM integration via Groq (Llama 3.3 70B).
-
-Requires GROQ_API_KEY in environment or .env file.
-"""
-
 from __future__ import annotations
 
 import os
@@ -21,7 +15,6 @@ load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 
 def _get_client() -> Groq:
-    # Try Streamlit secrets first (for deployment), then fall back to .env
     api_key = None
     try:
         import streamlit as st
@@ -30,7 +23,6 @@ def _get_client() -> Groq:
     except (ImportError, FileNotFoundError):
         pass
     
-    # Fallback to environment variable
     if not api_key:
         api_key = os.environ.get("GROQ_API_KEY", "").strip()
     
@@ -40,16 +32,11 @@ def _get_client() -> Groq:
 
 
 def _filter_outdated(chunks: list[RankedResult]) -> list[RankedResult]:
-    """Drop all outdated chunks. Current docs always take priority."""
     filtered = [c for c in chunks if c.doc_type != "outdated"]
     return filtered if filtered else chunks
 
 
 def _prefer_heading_chunks(chunks: list[RankedResult]) -> list[RankedResult]:
-    """
-    When both heading and fixed chunks exist for the same source file,
-    keep heading chunks (complete sections) over fixed chunks (arbitrary windows).
-    """
     heading_sources = set()
     for c in chunks:
         if c.strategy == "heading":

@@ -1,7 +1,3 @@
-"""
-prompt.py  --  System and user prompt templates for the generation step.
-"""
-
 from __future__ import annotations
 
 from retrieval.reranker import RankedResult
